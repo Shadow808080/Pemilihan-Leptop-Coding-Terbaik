@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pemilihan Laptop Coding Terbaik_Metode SAW</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Animated Background -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <img src="1.jpg" alt="Logo" width="50">
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">Selamat_Datang</span>
+        <span class="logo-sub">Decision System</span>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-page="kriteria">
+        <span class="nav-icon">📊</span><span class="nav-label">Data Kriteria</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-page="alternatif">
+        <span class="nav-icon">💻</span><span class="nav-label">Data Alternatif</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-page="nilai">
+        <span class="nav-icon">📝</span><span class="nav-label">Nilai Alternatif</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-page="perhitungan">
+        <span class="nav-icon">🔢</span><span class="nav-label">Perhitungan SAW</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-page="hasil">
+        <span class="nav-icon">🏆</span><span class="nav-label">Hasil & Ranking</span>
+      </a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="method-badge">Metode SAW</div>
+      <p class="sidebar-footer-text">Sistem Pendukung Keputusan</p>
+    </div>
+  </nav>
+
+  <!-- Mobile Topbar -->
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <span class="topbar-title">SPK Laptop Coding</span>
+    <span class="topbar-badge">SAW</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ======== PAGE: DASHBOARD ======== -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-eyebrow">Sistem Pendukung Keputusan</div>
+        <h1 class="page-title">Pemilihan Laptop Coding<br/><span class="accent-text">Terbaik</span></h1>
+        <p class="page-desc">Menggunakan metode Simple Additive Weighting (SAW) untuk memilih laptop terbaik berdasarkan kebutuhan coding dan pengembangan software.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" id="stat-kriteria">
+          <div class="stat-icon">📊</div>
+          <div class="stat-num" id="cnt-kriteria">5</div>
+          <div class="stat-label">Kriteria</div>
+        </div>
+        <div class="stat-card" id="stat-alternatif">
+          <div class="stat-icon">💻</div>
+          <div class="stat-num" id="cnt-alternatif">15</div>
+          <div class="stat-label">Alternatif Laptop</div>
+        </div>
+        <div class="stat-card" id="stat-method">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-num">SAW</div>
+          <div class="stat-label">Metode SPK</div>
+        </div>
+        <div class="stat-card" id="stat-best">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-num" id="cnt-best">—</div>
+          <div class="stat-label">Laptop Terbaik</div>
+        </div>
+      </div>
+
+      <div class="dashboard-cards">
+        <div class="info-card">
+          <h3>📌 Tentang Metode SAW</h3>
+          <p>Simple Additive Weighting (SAW) adalah metode pengambilan keputusan multi kriteria yang menghitung nilai preferensi setiap alternatif dengan cara menjumlahkan hasil perkalian rating kinerja pada setiap atribut dengan bobot kepentingan.</p>
+          <div class="formula-box">
+            <span class="formula-label">Formula:</span>
+            <code>V<sub>i</sub> = Σ w<sub>j</sub> × r<sub>ij</sub></code>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>🗺️ Alur Sistem</h3>
+          <ol class="flow-list">
+            <li>Tentukan <strong>Kriteria</strong> dan bobot</li>
+            <li>Input <strong>Alternatif</strong> laptop</li>
+            <li>Isi <strong>Nilai</strong> setiap alternatif</li>
+            <li>Jalankan <strong>Perhitungan SAW</strong></li>
+            <li>Lihat <strong>Hasil & Ranking</strong></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <h3 class="section-title">Aksi Cepat</h3>
+        <div class="action-buttons">
+          <button class="action-btn btn-primary" onclick="showPage('kriteria')">📊 Kelola Kriteria</button>
+          <button class="action-btn btn-secondary" onclick="showPage('alternatif')">💻 Kelola Alternatif</button>
+          <button class="action-btn btn-accent" onclick="showPage('perhitungan')">🔢 Hitung SAW</button>
+          <button class="action-btn btn-success" onclick="showPage('hasil')">🏆 Lihat Hasil</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== PAGE: KRITERIA ======== -->
+    <section class="page" id="page-kriteria">
+      <div class="page-header">
+        <div class="page-eyebrow">Manajemen Data</div>
+        <h1 class="page-title">Data <span class="accent-text">Kriteria</span></h1>
+        <p class="page-desc">Kelola kriteria penilaian laptop beserta bobot dan jenis (Cost/Benefit).</p>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn-add" onclick="openModal('modal-kriteria')">
+          <span>+</span> Tambah Kriteria
+        </button>
+        <div class="search-wrap">
+          <input type="text" class="search-input" id="searchKriteria" placeholder="Cari kriteria..." oninput="filterTable('tbl-kriteria', this.value)"/>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="tbl-kriteria">
+          <thead>
+            <tr>
+              <th>No</th><th>Kode</th><th>Nama Kriteria</th><th>Bobot</th><th>Jenis</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-kriteria"></tbody>
+        </table>
+      </div>
+
+      <!-- Modal Tambah/Edit Kriteria -->
+      <div class="modal-overlay" id="modal-kriteria">
+        <div class="modal">
+          <div class="modal-header">
+            <h3 id="modal-kriteria-title">Tambah Kriteria</h3>
+            <button class="modal-close" onclick="closeModal('modal-kriteria')">✕</button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="kriteria-edit-idx"/>
+            <div class="form-group">
+              <label>Kode Kriteria</label>
+              <input type="text" id="inp-kode-kriteria" placeholder="C1, C2, ..."/>
+            </div>
+            <div class="form-group">
+              <label>Nama Kriteria</label>
+              <input type="text" id="inp-nama-kriteria" placeholder="Contoh: Harga"/>
+            </div>
+            <div class="form-group">
+              <label>Bobot (0–1)</label>
+              <input type="number" id="inp-bobot-kriteria" min="0" max="1" step="0.01" placeholder="0.20"/>
+            </div>
+            <div class="form-group">
+              <label>Jenis Kriteria</label>
+              <select id="inp-jenis-kriteria">
+                <option value="Benefit">Benefit (semakin tinggi semakin baik)</option>
+                <option value="Cost">Cost (semakin rendah semakin baik)</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeModal('modal-kriteria')">Batal</button>
+            <button class="btn-save" onclick="saveKriteria()">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== PAGE: ALTERNATIF ======== -->
+    <section class="page" id="page-alternatif">
+      <div class="page-header">
+        <div class="page-eyebrow">Manajemen Data</div>
+        <h1 class="page-title">Data <span class="accent-text">Alternatif</span></h1>
+        <p class="page-desc">Kelola daftar laptop yang akan dinilai sebagai alternatif pilihan.</p>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn-add" onclick="openModal('modal-alternatif')">
+          <span>+</span> Tambah Alternatif
+        </button>
+        <div class="search-wrap">
+          <input type="text" class="search-input" id="searchAlternatif" placeholder="Cari alternatif..." oninput="filterTable('tbl-alternatif', this.value)"/>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="tbl-alternatif">
+          <thead>
+            <tr>
+              <th>No</th><th>Kode</th><th>Nama Laptop</th><th>Brand</th><th>Keterangan</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-alternatif"></tbody>
+        </table>
+      </div>
+
+      <div class="modal-overlay" id="modal-alternatif">
+        <div class="modal">
+          <div class="modal-header">
+            <h3 id="modal-alt-title">Tambah Alternatif</h3>
+            <button class="modal-close" onclick="closeModal('modal-alternatif')">✕</button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="alt-edit-idx"/>
+            <div class="form-group">
+              <label>Kode Alternatif</label>
+              <input type="text" id="inp-kode-alt" placeholder="A1, A2, ..."/>
+            </div>
+            <div class="form-group">
+              <label>Nama Laptop</label>
+              <input type="text" id="inp-nama-alt" placeholder="Contoh: MacBook Pro 14"/>
+            </div>
+            <div class="form-group">
+              <label>Brand</label>
+              <input type="text" id="inp-brand-alt" placeholder="Apple, Dell, Lenovo, ..."/>
+            </div>
+            <div class="form-group">
+              <label>Keterangan</label>
+              <textarea id="inp-ket-alt" rows="2" placeholder="Spesifikasi singkat..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeModal('modal-alternatif')">Batal</button>
+            <button class="btn-save" onclick="saveAlternatif()">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== PAGE: NILAI ======== -->
+    <section class="page" id="page-nilai">
+      <div class="page-header">
+        <div class="page-eyebrow">Manajemen Data</div>
+        <h1 class="page-title">Nilai <span class="accent-text">Alternatif</span></h1>
+        <p class="page-desc">Input nilai setiap alternatif laptop berdasarkan kriteria yang telah ditentukan.</p>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn-add" onclick="openModalNilai()">
+          <span>+</span> Input / Edit Nilai
+        </button>
+      </div>
+
+      <div class="table-wrap" id="nilai-table-wrap">
+        <p class="empty-msg" id="nilai-empty">Belum ada data nilai. Pastikan kriteria dan alternatif sudah diisi.</p>
+      </div>
+
+      <div class="modal-overlay" id="modal-nilai">
+        <div class="modal modal-wide">
+          <div class="modal-header">
+            <h3>Input Nilai Alternatif</h3>
+            <button class="modal-close" onclick="closeModal('modal-nilai')">✕</button>
+          </div>
+          <div class="modal-body" id="modal-nilai-body">
+          </div>
+          <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeModal('modal-nilai')">Batal</button>
+            <button class="btn-save" onclick="saveNilai()">Simpan Semua</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== PAGE: PERHITUNGAN ======== -->
+    <section class="page" id="page-perhitungan">
+      <div class="page-header">
+        <div class="page-eyebrow">Proses SPK</div>
+        <h1 class="page-title">Perhitungan <span class="accent-text">SAW</span></h1>
+        <p class="page-desc">Proses normalisasi matriks dan perhitungan nilai preferensi menggunakan metode SAW.</p>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn-hitung" onclick="hitungSAW()">⚡ Jalankan Perhitungan SAW</button>
+      </div>
+
+      <div id="perhitungan-result"></div>
+    </section>
+
+    <!-- ======== PAGE: HASIL ======== -->
+    <section class="page" id="page-hasil">
+      <div class="page-header">
+        <div class="page-eyebrow">Output SPK</div>
+        <h1 class="page-title">Hasil & <span class="accent-text">Ranking</span></h1>
+        <p class="page-desc">Ranking akhir laptop terbaik berdasarkan nilai preferensi metode SAW.</p>
+      </div>
+
+      <div id="hasil-content">
+        <p class="empty-msg">Belum ada hasil. Silakan jalankan perhitungan SAW terlebih dahulu.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Confirm Dialog -->
+  <div class="modal-overlay" id="modal-confirm">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Konfirmasi Hapus</h3>
+        <button class="modal-close" onclick="closeModal('modal-confirm')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-msg">Yakin ingin menghapus data ini?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal('modal-confirm')">Batal</button>
+        <button class="btn-danger" id="confirm-ok-btn">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="javascript.js"></script>
+</body>
+</html>
